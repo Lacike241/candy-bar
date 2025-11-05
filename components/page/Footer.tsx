@@ -21,7 +21,6 @@ export default function Footer() {
                         <li><a href="#" className="hover:text-candy-pink transition hover:underline">Shop</a></li>
                         <li><a href="#" className="hover:text-candy-pink transition hover:underline">About</a></li>
                         <li><a href="#" className="hover:text-candy-pink transition hover:underline">Contact</a></li>
-                        <li><a href="#" className="hover:text-candy-pink transition hover:underline">FAQ</a></li>
                     </ul>
                 </div>
 
