@@ -18,7 +18,6 @@
     --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
-/* 🧱 Base layer (typografia, farby, scroll, selection) */
 @layer base {
     html {
         font-family: var(--font-sans);
