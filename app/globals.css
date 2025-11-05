@@ -1,26 +1,92 @@
+/* ✅ Importy musia byť prvé */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&family=Poppins:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* 🎨 Definícia tém (farby, fonty, tiene) */
+@theme {
+    --color-candy-pink: #ff6b9a;
+    --color-candy-yellow: #ffd166;
+    --color-candy-mint: #06d6a0;
+    --color-candy-brown: #4e342e;
+    --color-candy-gray: #f3f4f6;
+    --color-candy-white: #ffffff;
+
+    --font-display: "Baloo 2", cursive;
+    --font-sans: "Poppins", sans-serif;
+
+    --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* 🧱 Base layer (typografia, farby, scroll, selection) */
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        color: var(--color-candy-brown);
+        background-color: var(--color-candy-white);
+        scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, h5 {
+        font-family: var(--font-display);
+    }
+
+    a {
+        color: var(--color-candy-pink);
+        transition: color 0.2s ease-in-out;
+    }
+
+    a:hover {
+        color: var(--color-candy-mint);
+    }
+
+    ::selection {
+        background: var(--color-candy-pink);
+        color: white;
+    }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* 🧁 Components (tlačidlá, karty, prvky UI) */
+@layer components {
+    .btn {
+        @apply px-5 py-2 rounded-full font-medium text-white transition-transform duration-200 shadow;
+        background-color: var(--color-candy-pink);
+    }
+
+    .btn:hover {
+        background-color: var(--color-candy-mint);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .product-card {
+        @apply bg-white rounded-2xl shadow-md transition-transform duration-200 overflow-hidden;
+        box-shadow: var(--shadow-soft);
+    }
+
+    .product-card:hover {
+        transform: scale(1.02);
+        box-shadow: var(--shadow-hover);
+    }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 🎨 Utilities (gradienty, custom farby) */
+@layer utilities {
+    .bg-candy-gradient {
+        background: linear-gradient(
+                135deg,
+                var(--color-candy-pink),
+                var(--color-candy-yellow),
+                var(--color-candy-mint)
+        );
+    }
+
+    .bg-candy-soft {
+        background-color: var(--color-candy-gray);
+    }
+
+    .text-candy-pink { color: var(--color-candy-pink); }
+    .text-candy-yellow { color: var(--color-candy-yellow); }
+    .text-candy-mint { color: var(--color-candy-mint); }
+    .text-candy-brown { color: var(--color-candy-brown); }
 }
