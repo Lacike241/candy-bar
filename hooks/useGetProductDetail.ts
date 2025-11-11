@@ -31,7 +31,11 @@ export const useGetProductDetail = () => {
                     title: res.product.title,
                     description: res.product.description,
                     image: res.product.images.edges[0].node.url,
-                    price: res.product.priceRange.minVariantPrice.amount + ' €',
+                    price: res.product.priceRange.minVariantPrice.amount,
+                    amount: '€',
+                    category: {
+                        name: 'name'
+                    }
                 }
                 setProduct(result)
             }
