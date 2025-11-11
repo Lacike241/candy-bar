@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 type EmptyStateProps = {
-    error?: string;
+    error: string | null;
     onRetry?: () => void;
 };
 

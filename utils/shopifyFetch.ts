@@ -6,7 +6,7 @@ export async function shopifyFetch(query: string, variables = {}) {
             "X-Shopify-Storefront-Access-Token": process.env.NEXT_PUBLIC_HEY_SHOPIFY_STOREFRONT_TOKEN as string,
         },
         body: JSON.stringify({ query, variables }),
-        next: { revalidate: 60 }, // ISR caching (voliteľné)
+        next: { revalidate: 60 },
     });
 
     const json = await res.json();

@@ -2,7 +2,6 @@ import About from "@/components/page/About";
 import Hero from "@/components/page/Hero";
 import ProductsContent from "@/components/page/ProductsContent";
 import Reviews from "@/components/page/Reviews";
-import Footer from "@/components/page/Footer";
 
 export default function Home() {
   return (
@@ -11,7 +10,6 @@ export default function Home() {
         <ProductsContent />
         <About />
         <Reviews />
-        <Footer />
     </div>
   );
 }

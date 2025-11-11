@@ -1,45 +1,14 @@
 "use client";
 
-import {useEffect, useState} from "react";
-import {shopifyFetch} from "@/utils/shopifyFetch";
-import {ProductQuery} from "@/queries/product";
-import {Button} from "@/components/ui/Button";
-import {Product, ProductEdge} from "@/types/product_types";
+import {ProductEmpty} from "@/components/page/ProductEmpty";
 import {ProductGrid} from "@/components/page/ProductGrid";
 import {ProductGridSkeleton} from "@/components/page/ProductGridSkeleton";
-import {ProductEmpty} from "@/components/page/ProductEmpty";
+import {Button} from "@/components/ui/Button";
+import {useGetProducts} from "@/hooks/useGetProducts";
+import {ProductQuery} from "@/queries/product";
 
 export default function ProductsContent() {
-
-    const [products, setProducts] = useState<Product[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        const getProducts = async () => {
-            setIsLoading(true);
-            setError(null);
-            const res = await shopifyFetch(ProductQuery)
-            if (res.error) {
-                setError(res.error)
-                setIsLoading(false)
-                return
-            }
-            if (res.products?.edges) {
-                const result: Product[] = res.products.edges.map((edge: ProductEdge) => ({
-                    id: edge.node.id,
-                    title: edge.node.title,
-                    description: edge.node.description,
-                    image: edge.node.images.edges[0].node.url,
-                    price: edge.node.priceRange.minVariantPrice.amount + ' €',
-                }))
-                setProducts(result)
-            }
-            setIsLoading(false)
-            setError(null)
-        }
-        getProducts()
-    }, [])
+    const {products, error, isLoading} = useGetProducts(ProductQuery)
 
     return (
         <section className="py-20 bg-candy-soft">
@@ -51,10 +20,10 @@ export default function ProductsContent() {
                     Handcrafted sweets made with love 💖
                 </p>
                 {isLoading ? (<ProductGridSkeleton/>) : error || products.length === 0 ?
-                    (<ProductEmpty error={'error'}/>) :
+                    (<ProductEmpty error={error}/>) :
                     (<ProductGrid products={products}/>)
                 }
-                <Button text={'View All Products →'} href="/shop"/>
+                <Button text={'View All Products →'} href="/products"/>
             </div>
         </section>
     );

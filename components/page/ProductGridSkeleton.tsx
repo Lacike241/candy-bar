@@ -1,9 +1,15 @@
 "use client";
 
-export function ProductGridSkeleton() {
+import React from "react";
+
+interface Props {
+    count?: number;
+}
+
+export const ProductGridSkeleton: React.FC<Props> = ({count=  4}) =>  {
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 animate-pulse">
-            {[...Array(4)].map((_, i) => (
+            {[...Array(count)].map((_, i) => (
                 <div
                     key={i}
                     className="rounded-2xl overflow-hidden bg-white shadow-md"
