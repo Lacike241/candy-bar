@@ -1,4 +1,5 @@
 import ProductsContent from "@/components/products/ProductsContent";
+import {Suspense} from "react";
 
 export default function ProductsPage() {
     return (
@@ -7,7 +8,9 @@ export default function ProductsPage() {
                 <h1 className="text-4xl font-semibold text-center text-candy-brown mb-10">
                     Our Sweet Selection
                 </h1>
-                <ProductsContent/>
+                <Suspense>
+                    <ProductsContent/>
+                </Suspense>
             </div>
         </section>
     );

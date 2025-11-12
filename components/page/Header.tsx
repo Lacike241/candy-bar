@@ -29,18 +29,18 @@ export default function Header() {
                 >
                     <ul className="flex flex-col md:flex-row md:items-center gap-4 text-center md:gap-8 text-candy-brown text-sm font-medium py-4 md:py-0">
                         <li>
-                            <a href="#" className="hover:text-candy-pink transition-colors">
-                                Shop
+                            <a href="/" className="hover:text-candy-pink transition-colors">
+                                Home
                             </a>
                         </li>
                         <li>
-                            <a href="#" className="hover:text-candy-pink transition-colors">
-                                About
+                            <a href="/products" className="hover:text-candy-pink transition-colors">
+                                Products
                             </a>
                         </li>
                         <li>
-                            <a href="#" className="hover:text-candy-pink transition-colors">
-                                Contact
+                            <a href="/shop" className="hover:text-candy-pink transition-colors">
+                                Cart
                             </a>
                         </li>
                     </ul>
@@ -52,9 +52,9 @@ export default function Header() {
                         className="relative group transition-transform hover:scale-110"
                         aria-label="Open cart"
                     >
-                        <div className="flex justify-center mb-4 text-[#06d6a0] text-xl">
+                        <a className="flex justify-center mb-4 text-[#06d6a0] text-xl" href="/shop">
                             {"★"}
-                        </div>
+                        </a>
                         {/* badge placeholder */}
                         {/* <span className="absolute -top-1 -right-2 text-xs bg-candy-pink text-white px-1.5 rounded-full">2</span> */}
                     </button>
