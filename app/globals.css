@@ -9,6 +9,7 @@
     --color-candy-mint: #06d6a0;
     --color-candy-brown: #4e342e;
     --color-candy-gray: #f3f4f6;
+    --color-candy-cream: #fffaf4;
     --color-candy-white: #ffffff;
 
     --font-display: "Baloo 2", cursive;
@@ -82,6 +83,10 @@
 
     .bg-candy-soft {
         background-color: var(--color-candy-gray);
+    }
+
+    .bg-candy-cream {
+        background-color: var(--color-candy-cream);
     }
 
     .text-candy-pink { color: var(--color-candy-pink); }

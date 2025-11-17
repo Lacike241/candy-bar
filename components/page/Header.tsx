@@ -1,9 +1,18 @@
 "use client";
 
-import {useState} from "react";
+import {ShoppingCart} from 'lucide-react'
+import {useCallback, useState} from "react";
+
+import {useCartStore} from "@/store/cartStore";
+import {CartDrawer} from "@/components/cart/CartDrawer";
 
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
+    const items = useCartStore((s) => s.items);
+    const totalQty = items.reduce((sum, i) => sum + i.quantity, 0);
+    const [open, setOpen] = useState(false);
+
+    const handleClose = useCallback(() => setOpen(false), []);
 
     return (
         <header className="fixed top-0 left-0 w-full z-50 bg-[#fffef8]/70 backdrop-blur-md shadow-sm transition-all">
@@ -39,7 +48,7 @@ export default function Header() {
                             </a>
                         </li>
                         <li>
-                            <a href="/shop" className="hover:text-candy-pink transition-colors">
+                            <a href="/cart" className="hover:text-candy-pink transition-colors">
                                 Cart
                             </a>
                         </li>
@@ -47,17 +56,17 @@ export default function Header() {
                 </nav>
 
                 {/* 🛒 Cart */}
-                <div className="hidden md:flex items-center gap-3">
+                <div className="items-center gap-3">
                     <button
                         className="relative group transition-transform hover:scale-110"
                         aria-label="Open cart"
+                        onClick={() => setOpen(true)}
                     >
-                        <a className="flex justify-center mb-4 text-[#06d6a0] text-xl" href="/shop">
-                            {"★"}
-                        </a>
+                            <ShoppingCart className="w-6 h-6 text-candy-brown group-hover:text-candy-pink" />
                         {/* badge placeholder */}
-                        {/* <span className="absolute -top-1 -right-2 text-xs bg-candy-pink text-white px-1.5 rounded-full">2</span> */}
+                         <span className="absolute -top-1 -right-2 text-xs bg-candy-pink text-white px-1.5 rounded-full">{totalQty}</span>
                     </button>
+                    <CartDrawer isOpen={open} onClose={handleClose} />
                 </div>
             </div>
         </header>

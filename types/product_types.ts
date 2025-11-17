@@ -11,6 +11,11 @@ export type Product = {
     },
 };
 
+export interface CartProduct extends Product {
+    quantity: number
+}
+
+
 export type ProductEdge = { node: {
     id: string;
     handle: string;

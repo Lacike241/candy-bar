@@ -1,7 +1,9 @@
 "use client"
 
-import {Product} from "@/types/product_types";
 import React from "react";
+
+import {AddToCartButton} from "@/components/cart/AddToCartButton";
+import {Product} from "@/types/product_types";
 
 interface Props {
     product: Product
@@ -27,12 +29,9 @@ export const ProductInfo: React.FC<Props> =({product}) => {
                     {product.description}
                 </p>
                 <p className="text-2xl font-bold text-candy-pink mb-6">
-                    {product.price}
+                    {product.price ? (+product.price).toFixed(2) : 0.00} €
                 </p>
-                <button
-                    className="bg-gradient-to-r from-[#06d6a0] to-[#04b88a] hover:scale-105 active:scale-95 transition-transform text-white px-6 py-3 rounded-full font-medium">
-                    Add to cart
-                </button>
+                <AddToCartButton product={product} className="bg-gradient-to-r from-[#06d6a0] to-[#04b88a] hover:scale-105 active:scale-95 transition-transform text-white px-6 py-3 rounded-full font-medium" />
             </div>
         </div>
     )

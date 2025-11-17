@@ -1,8 +1,10 @@
 "use client";
 
 import {motion} from "framer-motion";
-import {Product} from "@/types/product_types";
 import React from "react";
+
+import {AddToCartButton} from "@/components/cart/AddToCartButton";
+import {Product} from "@/types/product_types";
 
 interface Props {
     products: Product[]
@@ -33,8 +35,8 @@ export const ProductGrid: React.FC<Props> = ({products}) => {
                             {p.description}
                         </p>
                         <div className="flex items-center justify-between mt-auto">
-                            <span className="font-medium text-candy-pink">{p.price}</span>
-                            <button className="btn px-4 py-1 text-sm">Buy</button>
+                            <span className="font-medium text-candy-pink">{p.price ? (+p.price).toFixed(2) : 0.00 } €</span>
+                            <AddToCartButton product={p} className={"btn px-4 py-1 text-sm"} label={"Buy"} />
                         </div>
                     </div>
                 </motion.div>
