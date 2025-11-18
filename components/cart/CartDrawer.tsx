@@ -14,7 +14,7 @@ interface Props {
 }
 
 const CartDrawerComponent: React.FC<Props> = ({isOpen, onClose}) => {
-    const {items, clearCart} = useCartStore();
+    const {items} = useCartStore();
     const total = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
 
     return (
@@ -57,7 +57,7 @@ const CartDrawerComponent: React.FC<Props> = ({isOpen, onClose}) => {
 
                         {/* Footer */}
                         {items.length > 0 && (
-                            <CartDrawerFooter total={total} onClickClear={clearCart} onClickClose={onClose}/>
+                            <CartDrawerFooter total={total} onClickClose={onClose}/>
                         )}
                     </motion.div>
                 </>

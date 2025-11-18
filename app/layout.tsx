@@ -5,6 +5,7 @@ import {Toaster} from "sonner";
 import "./globals.css";
 import Header from "@/components/page/Header";
 import Footer from "@/components/page/Footer";
+import {ConfirmModal} from "@/components/ui/ConfirmModal";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +33,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
       <Toaster position="bottom-center" richColors />
+      <ConfirmModal />
       <Header/>
         {children}
       <Footer />

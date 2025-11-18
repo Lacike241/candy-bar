@@ -3,17 +3,14 @@
 import React from "react";
 
 import {CartSummary} from "@/components/cart/CartSummary";
-import {EmptyCart} from "@/components/cart/EmptyCart";
 import {CartQuantityButtons} from "@/components/cart/CartQuantityButtons";
-import {ConfirmModal} from "@/components/ui/ConfirmModal";
+import {EmptyCart} from "@/components/cart/EmptyCart";
+import {RemoveButton} from "@/components/ui/RemoveButton";
 import {useCartStore} from "@/store/cartStore";
 
 export default function CartContent() {
-    const {items, removeItem} = useCartStore();
+    const {items} = useCartStore();
     const total = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
-
-    const [showModal, setShowModal] = React.useState(false);
-
 
     return (
         <>
@@ -48,19 +45,7 @@ export default function CartContent() {
                                     <p className="text-candy-brown font-semibold">
                                         {(item.price * item.quantity).toFixed(2)} €
                                     </p>
-                                    <ConfirmModal
-                                        open={showModal}
-                                        onClose={() => setShowModal(false)}
-                                        onConfirm={() => removeItem(item.id)}
-                                        title={`Remove ${item.title}?`}
-                                        message={`Are you sure you want to remove '${item.title}' from your cart?`}
-                                    />
-                                    <button
-                                        onClick={() => setShowModal(true)}
-                                        className="text-candy-pink text-sm mt-1 hover:underline"
-                                    >
-                                        Remove
-                                    </button>
+                                    <RemoveButton productId={item.id} productTitle={item.title} />
                                 </div>
                             </div>
                         ))}

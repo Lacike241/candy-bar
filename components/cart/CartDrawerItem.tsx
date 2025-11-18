@@ -2,16 +2,15 @@
 
 import React from "react";
 
-import {useCartStore} from "@/store/cartStore";
-import {CartProduct} from "@/types/product_types";
 import {CartQuantityButtons} from "@/components/cart/CartQuantityButtons";
+import {RemoveButton} from "@/components/ui/RemoveButton";
+import {CartProduct} from "@/types/product_types";
 
 interface Props {
     item: CartProduct
 }
 
 const CartDrawerItemComponent: React.FC<Props> = ({item}) => {
-    const {removeItem} = useCartStore();
     return (
         <div className="flex gap-3 items-center bg-white/60 rounded-xl p-3 shadow-sm">
             <img
@@ -24,12 +23,7 @@ const CartDrawerItemComponent: React.FC<Props> = ({item}) => {
                 <p className="text-xs text-candy-brown/60 mb-1">{item.price ? (+item.price).toFixed(2): 0.00} €</p>
                 <CartQuantityButtons item={item} isSmallText />
             </div>
-            <button
-                onClick={() => removeItem(item.id)}
-                className="text-candy-pink hover:scale-110 transition text-sm"
-            >
-                ✕
-            </button>
+            <RemoveButton productId={item.id} productTitle={item.title} isIcon />
         </div>
     );
 }
