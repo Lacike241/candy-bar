@@ -17,7 +17,7 @@ export default function HeroText() {
                 Discover handmade sweets, chocolate delights and pastel dreams from
                 our CandyBar collection.
             </p>
-            <button className="btn text-lg shadow-lg">Shop now</button>
+            <a href={'/products'} className="btn text-lg shadow-lg">Shop now</a>
         </motion.div>
     );
 }

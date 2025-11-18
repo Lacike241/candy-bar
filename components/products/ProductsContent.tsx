@@ -1,14 +1,15 @@
 "use client"
 
-import {useMemo} from "react";
 import Link from "next/link";
+import {useMemo} from "react";
 
+import {AddToCartButton} from "@/components/cart/AddToCartButton";
 import {ProductEmpty} from "@/components/page/ProductEmpty";
 import {ProductGridSkeleton} from "@/components/page/ProductGridSkeleton";
-import {useGetProducts} from "@/hooks/useGetProducts";
-import {AllProductQuery} from "@/queries/product";
 import {ProductCategoryFilter} from "@/components/products/ProductCategoryFilter";
 import {useFilterAndSort} from "@/hooks/useFilterAndSort";
+import {useGetProducts} from "@/hooks/useGetProducts";
+import {AllProductQuery} from "@/queries/product";
 
 export default function ProductsContent() {
     const {handleSetCategory, handleSortBy, sortBy, activeCategory} = useFilterAndSort()
@@ -60,7 +61,10 @@ export default function ProductsContent() {
                                 <p className="text-sm text-candy-brown/70 mb-2 line-clamp-2">
                                     {product.description}
                                 </p>
-                                <p className="text-candy-pink font-semibold">{product.price}</p>
+                                <p className="text-candy-pink font-semibold flex items-center justify-between mb-2">
+                                    {product.price ? (+product.price).toFixed(2) : 0.00} €
+                                    <AddToCartButton product={product} />
+                                </p>
                             </div>
                         </Link>
                     ))}
