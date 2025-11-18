@@ -48,7 +48,7 @@ export default function About() {
                         with love, packed with joy, and sent to bring smiles around the
                         world.
                     </p>
-                    <button className="btn text-lg shadow-lg">Learn more</button>
+                    <a href={'/about'} className="btn text-lg shadow-lg">Learn more</a>
                 </motion.div>
             </div>
         </section>

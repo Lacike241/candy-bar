@@ -19,8 +19,8 @@ export default function Footer() {
                     <h4 className="font-semibold mb-3 text-candy-brown">Explore</h4>
                     <ul className="space-y-1 text-candy-brown/90 text-sm">
                         <li><a href="/" className="hover:text-candy-pink transition hover:underline">Home</a></li>
-                        <li><a href="#" className="hover:text-candy-pink transition hover:underline">About</a></li>
-                        <li><a href="#" className="hover:text-candy-pink transition hover:underline">Contact</a></li>
+                        <li><a href="/about" className="hover:text-candy-pink transition hover:underline">About</a></li>
+                        <li><a href="/contact" className="hover:text-candy-pink transition hover:underline">Contact</a></li>
                     </ul>
                 </div>
 
